@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* DO NOT add scroll-behavior: smooth — conflicts with GSAP pin */
+  overflow-x: hidden;
+  background: #020202;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #020202;
+}
+
+#root {
+  min-height: 100vh;
+  overflow: clip;
+  background: #020202;
+}
+
+main,
+section,
+footer {
+  position: relative;
+  isolation: isolate;
+}
+
+[id] {
+  scroll-margin-top: 76px;
+}
+
+/* ─── Performance Hints ────────────────────────────── */
+canvas {
+  display: block;
+  image-rendering: auto;
+  /* GPU-accelerate canvas layers */
+  transform: translateZ(0);
+}
+
+/* Sections that use GSAP pin benefit from GPU layer */
+[data-gsap-pin] {
+  will-change: transform;
+}
+
+/* ─── 3D Utilities ─────────────────────────────────── */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ─── Radial Vignette ──────────────────────────────── */
+.bg-radial-vignette {
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* ─── Subtle Scanlines (optional effect) ───────────── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.04) 3px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+}
+
+/* ─── Animations ───────────────────────────────────── */
+@keyframes pulseShadow {
+  0%   { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+.animate-pulseShadow {
+  animation: pulseShadow 2s infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.shimmer-effect {
+  animation: shimmer 2s infinite;
+}
+
+/* ─── Reveal Utility ───────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ─── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d4ed8;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* ─── Selection ────────────────────────────────────── */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
+}
+
+/* ─── Smooth Framer Motion transitions ─────────────── */
+.motion-safe {
+  will-change: transform, opacity;
+}
+
+/* ─── Mobile ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .reveal {
+    transform: translateY(18px);
+    transition-duration: 0.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
